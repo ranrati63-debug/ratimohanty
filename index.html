@@ -298,6 +298,19 @@ nav.s .bar{max-height:0;opacity:0}
  .plans .pl.act{display:flex;animation:ptin .4s ease both}
  @keyframes ptin{from{opacity:0;transform:translateY(14px)}}
 }
+
+/* ===== about photo: shift figure toward the top ===== */
+.sl{background-image:none;overflow:hidden}
+.sl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:135%;background:url(https://res.cloudinary.com/dara80vtx/image/upload/v1795550846/8f5c7958-bdda-4fdd-a6a8-13e9e2b15d97_nctv16_c9fxsd.webp) 50% 0/cover no-repeat}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.8));z-index:1}
+.sl .sts{z-index:2}
+
+/* ===== faster "Building" sequence ===== */
+.sx.go .d2,.sx.go .d2::after{transition-delay:.35s}
+.sx.go .d3,.sx.go .d3::after{transition-delay:.7s}
+.sx .l2{transition:opacity .4s 1s}
+.sx.go .big{animation:fadepop .7s 1.2s ease-out forwards}
+.sx .lead{transition:opacity .5s 1.6s}
 </style>
 </head>
 <body>
@@ -345,7 +358,7 @@ nav.s .bar{max-height:0;opacity:0}
 </div></section>
 
 <section id="expertise"><div class="w">
-<h2 class="hd r">From ideas to execution.<br>I <span class="hl">make things happen.</span></h2>
+<h2 class="hd r">From ideas to execution.<br><span class="hl">I make things happen.</span></h2>
 <div class="svc" id="ex"></div></div></section>
 
 <section class="alt" id="work"><div class="w">
@@ -463,7 +476,7 @@ if(p.g){x.fillStyle="rgba(255,236,0,.45)";x.font="600 "+p.s+"px Inter,monospace"
 for(var j=i+1;j<P.length;j++){var q=P[j],a=p.x-q.x,b=p.y-q.y,e=a*a+b*b;if(e<14000){x.strokeStyle="rgba(255,236,0,"+(.16*(1-e/14000))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
 if(!rm)requestAnimationFrame(f)}
 rs();/*particles off*/addEventListener("resize",rs);c.parentNode.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});c.parentNode.addEventListener("mouseleave",function(){m.x=m.y=-999})})();
-var sx=document.querySelector(".sx");new IntersectionObserver(function(e,o){if(e[0].isIntersecting){sx.classList.add("go");o.disconnect()}},{threshold:.35}).observe(sx);
+var sx=document.querySelector(".sx");new IntersectionObserver(function(e,o){if(e[0].isIntersecting){sx.classList.add("go");o.disconnect()}},{threshold:.12}).observe(sx);
 (function(){var yp=document.querySelector(".yp"),ps=yp.querySelectorAll("p"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm)return;
 ps.forEach(function(p){p.innerHTML=p.textContent.trim().split(/\s+/).map(function(w){return'<span class="wd">'+w+'</span>'}).join(" ")});
 var words=yp.querySelectorAll(".wd"),pen=document.createElement("i");pen.className="pen2";pen.setAttribute("aria-hidden","true");yp.appendChild(pen);yp.classList.add("pre");
@@ -478,7 +491,7 @@ function tabs(){t.innerHTML=CATS.map(function(c){var n=c==="All"?PROJECTS.length
 function render(from){
  var l=list();if(!from)g.innerHTML="";
  g.insertAdjacentHTML("beforeend",l.slice(from,shown).map(function(p,k){var i=from+k;
-  return'<article class="wk-c" tabindex="0" role="button" data-i="'+i+'" style="--i:'+k+'" aria-label="Open '+esc(p.n)+'"><div class="wk-im" data-n="'+esc(p.n)+'"><img src="'+p.th+'" alt="'+esc(p.n)+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="wk-no">'+(i+1<10?"0":"")+(i+1)+'</span><span class="wk-ch">'+LABEL[p.c]+'</span><span class="wk-go" aria-hidden="true">↗</span></div><div class="wk-b"><small>'+esc(p.i)+'</small><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p></div></article>'}).join(""));
+  return'<article class="wk-c" tabindex="0" role="button" data-i="'+i+'" style="--i:'+k+'" aria-label="Open '+esc(p.n)+'"><div class="wk-im" data-n="'+esc(p.n)+'"><img src="'+p.th+'" alt="'+esc(p.n)+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="wk-ch">'+LABEL[p.c]+'</span><span class="wk-go" aria-hidden="true">↗</span></div><div class="wk-b"><small>'+esc(p.i)+'</small><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p></div></article>'}).join(""));
  cn.innerHTML='<b>'+Math.min(shown,l.length)+'</b> of '+l.length+' projects';
  mb.style.display=shown>=l.length?"none":"";
 }
