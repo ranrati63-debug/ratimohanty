@@ -298,6 +298,12 @@ nav.s .bar{max-height:0;opacity:0}
  .plans .pl.act{display:flex;animation:ptin .4s ease both}
  @keyframes ptin{from{opacity:0;transform:translateY(14px)}}
 }
+
+/* ===== about photo: shift figure toward the top ===== */
+.sl{background-image:none;overflow:hidden}
+.sl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:135%;background:url(https://res.cloudinary.com/dara80vtx/image/upload/v1795550846/8f5c7958-bdda-4fdd-a6a8-13e9e2b15d97_nctv16_c9fxsd.webp) 50% 0/cover no-repeat}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.8));z-index:1}
+.sl .sts{z-index:2}
 </style>
 </head>
 <body>
