@@ -311,6 +311,11 @@ nav.s .bar{max-height:0;opacity:0}
 .sx .l2{transition:opacity .4s 1s}
 .sx.go .big{animation:fadepop .7s 1.2s ease-out forwards}
 .sx .lead{transition:opacity .5s 1.6s}
+
+/* ===== logo: same style as site headings ===== */
+nav .logo,footer b.lg{font:700 24px/1 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;display:inline-flex;align-items:center;gap:7px}
+nav .logo i,footer b.lg i{background:var(--y);color:#000;font-style:normal;font-weight:700;padding:.1em .3em .02em;border-radius:.14em}
+@media(max-width:700px){nav .logo{font-size:20px}}
 </style>
 </head>
 <body>
@@ -363,7 +368,7 @@ nav.s .bar{max-height:0;opacity:0}
 
 <section class="alt" id="work"><div class="w">
 <h2 class="hd r">250+ projects.<br>Countless ideas <span class="hl">brought to life.</span></h2>
-<div class="wk-top r"><div class="wk-tabs" id="wkt" role="group" aria-label="Filter projects"></div><div class="wk-count" id="wkc"></div></div>
+<div class="wk-top r"><div class="wk-tabs" id="wkt" role="group" aria-label="Filter projects"></div></div>
 <div class="wk-grid" id="wkg"></div>
 <div class="arr"><button type="button" id="wkp" aria-label="Previous projects">←</button><button type="button" id="wkn2" aria-label="Next projects">→</button></div>
 <div class="wk-more"><button class="btn" id="wkm" type="button">Load more</button><a class="btn g" href="https://zaiyotech.com/our-projects/" target="_blank" rel="noopener">View all projects ↗</a></div>
@@ -483,7 +488,7 @@ var words=yp.querySelectorAll(".wd"),pen=document.createElement("i");pen.classNa
 function go(){var i=0;(function step(){if(i>=words.length){pen.style.opacity=0;return}var w=words[i++];w.classList.add("on");var a=w.getBoundingClientRect(),b=yp.getBoundingClientRect();pen.style.opacity=1;pen.style.transform="translate("+(a.right-b.left)+"px,"+(a.bottom-b.top-4)+"px)";setTimeout(step,16+Math.min(w.textContent.length*3,22))})()}
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.05}).observe(yp)})();
 (function(){
-var PAGE=999,cat="All",shown=PAGE,g=$("wkg"),t=$("wkt"),mb=$("wkm"),cn=$("wkc"),ov=$("wko");
+var PAGE=999,cat="All",shown=PAGE,g=$("wkg"),t=$("wkt"),mb=$("wkm"),ov=$("wko");
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var list=function(){return PROJECTS.filter(function(p){return cat==="All"||p.c===cat})};
 var lab=function(c){return c==="All"?"All":LABEL[c]};
@@ -492,7 +497,6 @@ function render(from){
  var l=list();if(!from)g.innerHTML="";
  g.insertAdjacentHTML("beforeend",l.slice(from,shown).map(function(p,k){var i=from+k;
   return'<article class="wk-c" tabindex="0" role="button" data-i="'+i+'" style="--i:'+k+'" aria-label="Open '+esc(p.n)+'"><div class="wk-im" data-n="'+esc(p.n)+'"><img src="'+p.th+'" alt="'+esc(p.n)+'" loading="lazy" onerror="this.style.display=\'none\'"><span class="wk-ch">'+LABEL[p.c]+'</span><span class="wk-go" aria-hidden="true">↗</span></div><div class="wk-b"><small>'+esc(p.i)+'</small><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p></div></article>'}).join(""));
- cn.innerHTML='<b>'+Math.min(shown,l.length)+'</b> of '+l.length+' projects';
  mb.style.display=shown>=l.length?"none":"";
 }
 t.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cat=b.dataset.c;shown=PAGE;tabs();render(0);g.scrollLeft=0});
